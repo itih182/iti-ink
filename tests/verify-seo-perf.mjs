@@ -15,6 +15,15 @@ const business = schema['@graph'].find((node) => node.name === 'iti.ink Tattoo S
 assert.ok(business, 'TattooParlor schema must exist');
 assert.equal(business.url, 'https://itinktattoo.com.br/');
 assert.equal(business['@id'], 'https://itinktattoo.com.br/#tattooparlor');
+assert.deepEqual(business.openingHoursSpecification, [
+  {
+    '@type': 'OpeningHoursSpecification',
+    dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    opens: '10:00',
+    closes: '22:00',
+    description: 'Atendimento com hora marcada',
+  },
+]);
 const faq = schema['@graph'].find((node) => node['@type'] === 'FAQPage');
 assert.deepEqual(
   faq.mainEntity.map((question) => question.name),
