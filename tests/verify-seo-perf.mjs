@@ -5,10 +5,26 @@ const html = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const schemaMatch = html.match(/<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/);
 
 assert.ok(schemaMatch, 'JSON-LD schema must exist');
+assert.match(html, /<link rel="canonical" href="https:\/\/itinktattoo\.com\.br\/" \/>/);
+assert.doesNotMatch(html, /itih182\.github\.io|https:\/\/iti\.ink\//);
+assert.match(html, /id="faq"/);
+assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 4);
 
 const schema = JSON.parse(schemaMatch[1]);
 const business = schema['@graph'].find((node) => node.name === 'iti.ink Tattoo Studio');
 assert.ok(business, 'TattooParlor schema must exist');
+assert.equal(business.url, 'https://itinktattoo.com.br/');
+assert.equal(business['@id'], 'https://itinktattoo.com.br/#tattooparlor');
+const faq = schema['@graph'].find((node) => node['@type'] === 'FAQPage');
+assert.deepEqual(
+  faq.mainEntity.map((question) => question.name),
+  [
+    'Como funciona o orçamento e o agendamento?',
+    'Qual é a especialidade do estúdio?',
+    'O atendimento é por ordem de chegada ou hora marcada?',
+    'Vocês fazem cobertura ou reforma de tatuagens antigas?',
+  ],
+);
 assert.deepEqual(
   business.areaServed.map((area) => area.name),
   ['Criciúma', 'São Luís', 'Santa Bárbara', 'Próspera', 'Içara'],
