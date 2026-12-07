@@ -52,6 +52,8 @@ assert.match(business.description, /Parque das Nações/);
 
 assert.match(html, /Localizado no bairro São Luís, próximo à Prefeitura Municipal de Criciúma\./);
 assert.match(html, /Itiberê Riffel é tatuador em Criciúma com mais de/);
+assert.match(html, /Segunda a Sábado • <span class="num">10<\/span>h às <span class="num">22<\/span>h/);
+assert.doesNotMatch(html, /Domingo a Sábado|09h às 19h/);
 
 const gallery = html.match(/<div class="gallery-grid" id="gallery-grid">([\s\S]*?)<\/div>\s*<div class="gallery-cta-wrap">/);
 assert.ok(gallery, 'gallery must exist');
