@@ -1,7 +1,7 @@
 # Auditoria UX/UI + SEO — iti.ink
 
 Data: 16/11/2026
-Site: https://itih182.github.io/iti-ink/
+Site: https://itinktattoo.com.br/
 Método: medição em 6 viewports (320×568, 390×844, 414×896, 768×1024, 1024×768,
 1440×900), Lighthouse, cálculo de contraste, inspeção de HTML, CSS e JSON-LD.
 

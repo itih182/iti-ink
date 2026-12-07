@@ -3,7 +3,7 @@
 Site estático do estúdio de tatuagem **iti.ink**, em Criciúma — SC.
 Sem build, sem banco, sem custo: HTML + CSS puro, hospedado no GitHub Pages.
 
-**No ar:** <https://itih182.github.io/iti-ink/>
+**No ar:** <https://itinktattoo.com.br/>
 
 ```
 index.html      página única (hero, portfólio, sobre, estilos, localização, FAQ, CTA)
@@ -19,10 +19,9 @@ deploy.ps1      troca a URL em todos os arquivos e publica
 ## Estado atual
 
 - Lighthouse: **Acessibilidade 100 · Boas práticas 100 · SEO 100**
-- Zero JavaScript, zero dependências, zero requisições bloqueantes
-- 146 KB no primeiro carregamento, 12 requisições
-- Responsivo de 320 px a 1440 px, sem rolagem horizontal
-- Galeria arrastável no celular, alvos de toque ≥ 44 px
+- CSS puro com JS mínimo inline (menus, galeria e GA4 adiado)
+- Galeria em WebP responsivo (`srcset` 480/720/1000) com fallback JPG
+- Domínio próprio `https://itinktattoo.com.br/` (301 de `http` e `www`)
 
 ## Trocar conteúdo provisório
 
@@ -46,11 +45,12 @@ git push
 
 O GitHub Pages publica sozinho em 1 a 2 minutos.
 
-### Domínio próprio (opcional)
+### Domínio próprio
 
-Um domínio `.com.br` custa cerca de R$ 40/ano no Registro.br — é o único gasto
-possível neste projeto. Configure em **Settings → Pages → Custom domain**.
-Um domínio próprio melhora a confiança e o ranqueamento; o `github.io` já funciona.
+O site é publicado em `https://itinktattoo.com.br/` via arquivo `CNAME`.
+O DNS fica no Registro.br: `A` do apex para os IPs do GitHub Pages e `CNAME`
+de `www` para `itih182.github.io`. O GitHub Pages responde 301 de `http` e de
+`www` para `https://itinktattoo.com.br/`.
 
 ## Aparecer no Google
 

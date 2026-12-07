@@ -11,19 +11,27 @@ assert.match(html, /id="faq"/);
 assert.equal((html.match(/<details class="faq-item"/g) ?? []).length, 4);
 
 const schema = JSON.parse(schemaMatch[1]);
-const business = schema['@graph'].find((node) => node.name === 'iti.ink Tattoo Studio');
+const business = schema['@graph'].find((node) => node.name === 'Iti.ink tattoo studio');
 assert.ok(business, 'TattooParlor schema must exist');
 assert.equal(business.url, 'https://itinktattoo.com.br/');
 assert.equal(business['@id'], 'https://itinktattoo.com.br/#tattooparlor');
+assert.equal(business.telephone, '+55-48-98859-5450');
+assert.equal(business.address.streetAddress, 'Rua Campos Novos, 235');
+assert.equal(business.address.addressLocality, 'Criciúma');
+assert.equal(business.address.postalCode, '88803-320');
 assert.deepEqual(business.openingHoursSpecification, [
   {
     '@type': 'OpeningHoursSpecification',
-    dayOfWeek: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+    dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
     opens: '10:00',
     closes: '22:00',
     description: 'Atendimento com hora marcada',
   },
 ]);
+assert.ok(
+  !JSON.stringify(business.openingHoursSpecification).includes('Sunday'),
+  'Sunday must stay closed (Mon-Sat 10:00-22:00)',
+);
 const faq = schema['@graph'].find((node) => node['@type'] === 'FAQPage');
 assert.deepEqual(
   faq.mainEntity.map((question) => question.name),

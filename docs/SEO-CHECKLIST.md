@@ -1,6 +1,6 @@
 # Checklist de SEO — iti.ink
 
-Site no ar: <https://itih182.github.io/iti-ink/>
+Site no ar: <https://itinktattoo.com.br/>
 
 Ordem de execução. O item 1 é o que mais pesa para "tatuador em Criciúma".
 
@@ -16,8 +16,8 @@ ocupa o bloco de mapa e o "pacote local" da busca.
    - Endereço: Rua Campos Novos, 235 — São Luiz, Criciúma — SC, CEP 88803-320
    - Área de atendimento: Criciúma e região
    - Telefone: (48) 98859-5450
-   - Site: https://itih182.github.io/iti-ink/
-   - Horário: preencher os horários reais
+   - Site: https://itinktattoo.com.br/
+   - Horário: segunda a sábado, 10:00 às 22:00
 3. Confirme o endereço (o Google envia código por carta ou pede vídeo).
 4. Adicione **no mínimo 10 fotos**: fachada, interior e trabalhos recentes.
    Ficha com fotos recebe muito mais cliques.
@@ -27,12 +27,10 @@ ocupa o bloco de mapa e o "pacote local" da busca.
 ## 2. Google Search Console (obrigatório)
 
 1. Acesse <https://search.google.com/search-console>.
-2. Adicione a propriedade por **prefixo de URL**:
-   `https://itih182.github.io/iti-ink/`
-3. Verifique por arquivo HTML: baixe o arquivo `googleXXXX.html`, coloque na
-   raiz do repositório, faça commit e push. Depois clique em Verificar.
-4. Em **Sitemaps**, envie: `sitemap.xml`.
-5. Em **Inspeção de URL**, cole a URL do site e peça indexação.
+2. Adicione a propriedade de **domínio** `itinktattoo.com.br`
+   (verificação por registro TXT no DNS do Registro.br).
+3. Em **Sitemaps**, envie: `https://itinktattoo.com.br/sitemap.xml`.
+4. Em **Inspeção de URL**, cole a URL do site e peça indexação.
 
 ## 3. O que já está pronto no código
 
@@ -41,10 +39,10 @@ ocupa o bloco de mapa e o "pacote local" da busca.
 - [x] Imagem social 1200×630 (`assets/img/og-cover.png`)
 - [x] Schema.org `TattooParlor` com endereço, CEP, telefone, geo, fundação
 - [x] Schema.org `FAQPage` com 4 perguntas
-- [x] `sitemap.xml` e `robots.txt`
+- [x] `sitemap.xml` e `robots.txt` no domínio próprio
+- [x] Imagens da galeria em WebP responsivo com `width`, `height` e `loading`
+- [x] GA4 `G-VHEQX37Z1E` com carregamento adiado (interação ou 3 s)
 - [x] Lighthouse: Acessibilidade 100 / Boas práticas 100 / SEO 100
-- [x] Zero JavaScript, zero dependências, zero requisições bloqueantes
-- [x] Logo otimizado (16 KB no header, 512 px no schema)
 - [x] Navegação mobile sem hambúrguer, alvos de toque ≥ 44 px
 - [x] Galeria horizontal arrastável no celular
 - [x] `prefers-reduced-motion` respeitado
