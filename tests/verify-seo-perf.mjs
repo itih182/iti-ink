@@ -19,6 +19,11 @@ assert.equal(business.telephone, '+55-48-98859-5450');
 assert.equal(business.address.streetAddress, 'Rua Campos Novos, 235');
 assert.equal(business.address.addressLocality, 'Criciúma');
 assert.equal(business.address.postalCode, '88803-320');
+assert.deepEqual(
+  { latitude: business.geo.latitude, longitude: business.geo.longitude },
+  { latitude: -28.697776, longitude: -49.381006 },
+  'geo must match the Google Business Profile pin',
+);
 assert.deepEqual(business.openingHoursSpecification, [
   {
     '@type': 'OpeningHoursSpecification',
