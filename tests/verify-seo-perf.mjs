@@ -69,5 +69,10 @@ assert.doesNotMatch(
 
 assert.match(html, /<source srcset="logo\.webp" type="image\/webp" \/>/);
 assert.match(html, /\.tattoo-card\s*\{[\s\S]*?appearance:\s*none;/);
+assert.doesNotMatch(
+  html,
+  /addColorStop\(0\.5,\s*s\.glowColor\.replace/,
+  'canvas gradient must convert hex colors to rgba, not strip the hash',
+);
 
 console.log('SEO and gallery accessibility checks passed.');

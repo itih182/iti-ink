@@ -3640,6 +3640,20 @@
         });
       }
 
+      function withAlpha(color, alphaValue) {
+        const hex = String(color).replace('#', '');
+        if (hex.length === 6) {
+          const r = parseInt(hex.slice(0, 2), 16);
+          const g = parseInt(hex.slice(2, 4), 16);
+          const b = parseInt(hex.slice(4, 6), 16);
+          return 'rgba(' + r + ', ' + g + ', ' + b + ', ' + alphaValue + ')';
+        }
+        if (String(color).indexOf('rgb(') === 0) {
+          return String(color).replace('rgb(', 'rgba(').replace(')', ', ' + alphaValue + ')');
+        }
+        return color;
+      }
+
       function drawStar(s, alpha) {
         const size = s.baseSize * alpha;
         if (size < 0.3) return;
@@ -3648,7 +3662,7 @@
         if (size > 1.0) {
           const gradient = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, size * 2.5);
           gradient.addColorStop(0, s.glowColor);
-          gradient.addColorStop(0.5, s.glowColor.replace(')', ', 0.15)').replace('rgb', 'rgba').replace('#', '')); // fallback simples
+          gradient.addColorStop(0.5, withAlpha(s.glowColor, 0.15));
           gradient.addColorStop(1, 'transparent');
           ctx.beginPath();
           ctx.arc(s.x, s.y, size * 2.5, 0, Math.PI * 2);
