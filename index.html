@@ -22,8 +22,9 @@
   <link rel="preload" as="image" href="logo.webp" fetchpriority="high" type="image/webp" />
 
   <!-- Favicons -->
-  <link rel="icon" type="image/png" href="logo.png" />
-  <link rel="apple-touch-icon" href="logo.png" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="128x128" href="assets/logo-128.png" />
+  <link rel="apple-touch-icon" sizes="128x128" href="assets/logo-128.png" />
 
   <!-- Geo Tags para Ranqueamento Local -->
   <meta name="geo.region" content="BR-SC" />
@@ -1703,25 +1704,53 @@
 
       .desktop-float-wa {
         position: fixed;
-        right: 24px;
-        bottom: 24px;
+        right: 20px;
+        bottom: 20px;
         z-index: 45;
         display: inline-flex;
         align-items: center;
-        gap: 10px;
-        padding: 14px 20px;
-        border-radius: 999px;
+        justify-content: center;
+        gap: 0;
+        width: 56px;
+        height: 56px;
+        padding: 0;
+        border-radius: 50%;
+        overflow: hidden;
         background: var(--accent);
         color: #09090B;
         font-weight: 800;
-        font-size: 0.9rem;
+        font-size: 0.85rem;
         box-shadow: 0 14px 34px -8px rgba(0, 216, 192, 0.55);
-        transition: background 0.2s ease, transform 0.2s ease;
+        transition: width 0.25s ease, padding 0.25s ease, border-radius 0.25s ease, gap 0.25s ease, background 0.2s ease, transform 0.2s ease;
       }
 
-      .desktop-float-wa:hover {
+      .desktop-float-wa svg {
+        flex: 0 0 auto;
+      }
+
+      .desktop-float-wa span {
+        max-width: 0;
+        opacity: 0;
+        overflow: hidden;
+        white-space: nowrap;
+        transition: max-width 0.25s ease, opacity 0.2s ease;
+      }
+
+      .desktop-float-wa:hover,
+      .desktop-float-wa:focus-visible {
+        gap: 10px;
+        width: auto;
+        max-width: 270px;
+        padding: 0 20px;
+        border-radius: 999px;
         background: var(--accent-hover);
         transform: translateY(-2px);
+      }
+
+      .desktop-float-wa:hover span,
+      .desktop-float-wa:focus-visible span {
+        max-width: 200px;
+        opacity: 1;
       }
     }
 
